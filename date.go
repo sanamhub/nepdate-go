@@ -1,7 +1,7 @@
 package nepdate
 
 // Date is a Bikram Sambat calendar date. It is a small comparable value: use == and as a map
-// key. The zero value is "no date" (PARITY D-01): IsZero reports true, accessors return 0, and
+// key. The zero value is "no date": IsZero reports true, accessors return 0, and
 // every operation that returns an error returns ErrOutOfRange.
 type Date struct {
 	year       uint16
@@ -72,7 +72,7 @@ func (d Date) MonthLength() int {
 }
 
 // YearLength returns the number of days in d's BS year, 364..367, or 0 for the zero Date. It is
-// the sum of the twelve month lengths (PARITY D-12); it is not Gregorian leap-ness. It does not
+// the sum of the twelve month lengths; it is not Gregorian leap-ness. It does not
 // allocate.
 func (d Date) YearLength() int {
 	if d.IsZero() {

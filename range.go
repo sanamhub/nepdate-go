@@ -152,7 +152,7 @@ func (r Range) Overlaps(other Range) bool {
 }
 
 // IsAdjacentTo reports whether one range starts the day after the other ends. It returns false
-// at Min and Max, so a valid range never fails because it touches the data end (PARITY D-16). It
+// at Min and Max, so a valid range never fails because it touches the data end. It
 // does not allocate.
 func (r Range) IsAdjacentTo(other Range) bool {
 	if r.start.IsZero() || other.start.IsZero() {
@@ -168,7 +168,7 @@ func (r Range) IsAdjacentTo(other Range) bool {
 }
 
 // Intersect returns the dates in both r and other. It returns false when they do not overlap, so
-// a caller has no empty range to inspect (PARITY D-01, D-16). It does not allocate.
+// a caller has no empty range to inspect. It does not allocate.
 func (r Range) Intersect(other Range) (Range, bool) {
 	if r.start.IsZero() || other.start.IsZero() {
 		return Range{}, false
@@ -227,8 +227,8 @@ func (r Range) Except(other Range) []Range {
 }
 
 // SplitByMonth returns one range per BS month that r touches, in date order. The first and last
-// pieces are clipped to r, and a range that reaches Max still returns its last piece (PARITY
-// D-16). The result allocates one slice.
+// pieces are clipped to r, and a range that reaches Max still returns its last piece. The
+// result allocates one slice.
 func (r Range) SplitByMonth() []Range {
 	if r.start.IsZero() {
 		return nil
@@ -253,7 +253,7 @@ func (r Range) SplitByMonth() []Range {
 
 // SplitByFiscalQuarter returns one range per fiscal quarter that r touches, in date order. The
 // first and last pieces are clipped to r, and a range that reaches Max still returns its last
-// piece (PARITY D-16). The result allocates one slice.
+// piece. The result allocates one slice.
 func (r Range) SplitByFiscalQuarter() []Range {
 	if r.start.IsZero() {
 		return nil
@@ -320,7 +320,7 @@ func (r Range) DatesWithInterval(interval int) (iter.Seq[Date], error) {
 }
 
 // WorkingDays returns every day of r except Saturday, and except Sunday when excludeSunday is
-// true. A range that reaches Max yields its last date (PARITY D-16). It does not allocate while
+// true. A range that reaches Max yields its last date. It does not allocate while
 // ranged over.
 func (r Range) WorkingDays(excludeSunday bool) iter.Seq[Date] {
 	return func(yield func(Date) bool) {
@@ -361,7 +361,7 @@ func (r Range) WeekendDays(includeSunday bool) iter.Seq[Date] {
 }
 
 // Days returns an iterator over the days of r in order. It yields every date through Max when the
-// range ends there (PARITY D-16). It does not allocate when ranged over directly (ADR-0002 §6).
+// range ends there. It does not allocate when ranged over directly.
 func (r Range) Days() iter.Seq[Date] {
 	return func(yield func(Date) bool) {
 		if r.start.IsZero() {

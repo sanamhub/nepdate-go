@@ -1,7 +1,7 @@
 # Other Go libraries for the Bikram Sambat calendar
 
 Checked 2026-11-02 against pkg.go.dev, the Go module proxy, GitHub and the sources. The selection
-follows [`shared/spec/BENCHMARK.md`](../shared/spec/BENCHMARK.md) section 7. Usage is the "Imported
+follows section 7 of the hub's [benchmark protocol](../shared/spec/BENCHMARK.md). Usage is the "Imported
 by" count on pkg.go.dev, read on 2026-11-02. The bar is 3 importing packages, first release at least
 12 months before 2026-11-02, a release or commit in the last 36 months, a license, not archived or
 deprecated, and a build on the current toolchain.

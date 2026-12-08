@@ -1,7 +1,7 @@
 package nepdate
 
 // FiscalYear is a Nepal fiscal year, Shrawan 1 to the end of Ashad, named by its starting BS
-// year: FY 2082/83 is FiscalYear(2082) (ALGORITHM §8b, PARITY D-08).
+// year: FY 2082/83 is FiscalYear(2082).
 type FiscalYear int
 
 // Quarter is a quarter of the fiscal year, Q1 = Shrawan to Ashoj up to Q4 = Baishakh to Ashad.

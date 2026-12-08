@@ -6,8 +6,8 @@ problem is most likely a panic or an unbounded allocation on hostile input to `P
 
 ## Supported versions
 
-The latest `v0.x` release gets fixes. Older tags are retracted in `go.mod` when they have a known
-problem (ADR-0005).
+The latest release gets fixes. Older tags are retracted in `go.mod` when they have a known
+problem.
 
 ## Reporting a vulnerability
 

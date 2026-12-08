@@ -1,6 +1,6 @@
 package nepdate
 
-// DateOrder is the order of the three numbers in Short (shared/spec/FORMATTING.md §3).
+// DateOrder is the order of the three numbers in Short.
 type DateOrder uint8
 
 // The six orders, in C#'s DateFormats order.

@@ -1,8 +1,7 @@
 # `nepdate` (Go): exported API contract
 
 The complete exported surface of `github.com/sanamhub/nepdate-go` and its patro package.
-Behaviour is fixed by `shared/spec/` (`ALGORITHM.md`, `FORMATTING.md`, `PARSING.md`, `PATRO.md`,
-`PARITY.md`). Conventions are in ADR-0003.
+Behaviour follows the hub's [specification](https://github.com/sanamhub/nepdate/tree/main/spec).
 
 ```go
 import (

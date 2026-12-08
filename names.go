@@ -59,7 +59,7 @@ func (m Month) Name(lang Lang) string {
 }
 
 // ShortName returns the three-letter English abbreviation, or the full Nepali name for Nepali,
-// which has no customary abbreviation. Ashad is "Asa" and Ashoj is "Aso" (PARITY D-04). It
+// which has no customary abbreviation. Ashad is "Asa" and Ashoj is "Aso". It
 // returns "" if m is not 1..12 or lang is unknown. It does not allocate.
 func (m Month) ShortName(lang Lang) string {
 	if m < Baishakh || m > Chaitra || lang > Nepali {

@@ -31,7 +31,7 @@ func (d Date) Prev() (Date, bool) {
 	return prev, err == nil
 }
 
-// DaysUntil returns the signed number of days from d to other (PARITY D-07): positive when
+// DaysUntil returns the signed number of days from d to other: positive when
 // other is later. It returns 0 if either date is the zero Date. It does not allocate.
 func (d Date) DaysUntil(other Date) int {
 	if d.IsZero() || other.IsZero() {
