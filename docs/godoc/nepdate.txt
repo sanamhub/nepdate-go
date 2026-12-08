@@ -86,9 +86,9 @@ type Date struct {
 	// Has unexported fields.
 }
     Date is a Bikram Sambat calendar date. It is a small comparable value:
-    use == and as a map key. The zero value is "no date" (PARITY D-01): IsZero
-    reports true, accessors return 0, and every operation that returns an error
-    returns ErrOutOfRange.
+    use == and as a map key. The zero value is "no date": IsZero reports true,
+    accessors return 0, and every operation that returns an error returns
+    ErrOutOfRange.
 
 func FromGregorian(year int, month time.Month, day int) (Date, error)
     FromGregorian returns the BS date of the AD date year-month-day. It returns
@@ -120,20 +120,18 @@ func New(year int, month Month, day int) (Date, error)
     ErrInvalidDay for a day outside the month. It does not allocate.
 
 func Parse(s string) (Date, error)
-    Parse reads a date in the strict form of shared/spec/PARSING.md §1: year,
-    month and day in that order, ASCII or Devanagari digits (they may be mixed,
-    PARITY D-05), at most 4 digits per number, separated by any of - / . _ \
-    space । |. It returns a *ParseError when the text is not in that form, and
-    New's error when it names an invalid date. It does not allocate on success;
-    a failed call allocates one *ParseError.
+    Parse reads a date in the strict form: year, month and day in that order,
+    ASCII or Devanagari digits (they may be mixed), at most 4 digits per number,
+    separated by any of - / . _ \ space । |. It returns a *ParseError when the
+    text is not in that form, and New's error when it names an invalid date.
+    It does not allocate on success; a failed call allocates one *ParseError.
 
 func ParseLenient(s string) (Date, error)
-    ParseLenient reads a date written by a person (shared/spec/PARSING.md §2),
-    such as "15 Shrawan 2080", "Shrawan 15, 2080", "१५ श्रावण २०८०" or
-    "15.04.2080". It tries Parse first. Otherwise it splits the text into
-    numbers and words, drops era markers (BS, वि.सं.) and the words गते and
-    मिति, and accepts a closed list of month names (PARSING §3) or three numbers
-    with the 4-digit year first or last. It never guesses (PARITY D-06):
+    ParseLenient reads a date written by a person, such as "15 Shrawan 2080",
+    "Shrawan 15, 2080", "१५ श्रावण २०८०" or "15.04.2080". It tries Parse first.
+    Otherwise it splits the text into numbers and words, drops era markers (BS,
+    वि.सं.) and the words गते and मिति, and accepts a closed list of month names
+    or three numbers with the 4-digit year first or last. It never guesses:
     a 2-digit year is Ambiguous. It returns a *ParseError when no rule matches,
     and New's error when the date is invalid. It does not allocate on success;
     a failed call allocates one *ParseError.
@@ -203,9 +201,9 @@ func (d Date) Day() int
     allocate.
 
 func (d Date) DaysUntil(other Date) int
-    DaysUntil returns the signed number of days from d to other (PARITY D-07):
-    positive when other is later. It returns 0 if either date is the zero Date.
-    It does not allocate.
+    DaysUntil returns the signed number of days from d to other: positive when
+    other is later. It returns 0 if either date is the zero Date. It does not
+    allocate.
 
 func (d Date) Diff(other Date) Diff
     Diff returns the years, months and days from d to other: the largest whole
@@ -222,11 +220,11 @@ func (d Date) FiscalYear() FiscalYear
     It does not allocate.
 
 func (d Date) Format(pattern string, lang Lang) string
-    Format returns d formatted by pattern (shared/spec/FORMATTING.md §5) in
-    lang, or "" for the zero Date. The single-letter patterns "", "G", "g" and
-    "d" give "YYYY/MM/DD", "D" the default Long format and "s" "YYYY-MM-DD".
-    Any other pattern is read left to right: runs of y, M and d are the year,
-    month and day; '...' and \x are literal; everything else is copied.
+    Format returns d formatted by pattern in lang, or "" for the zero Date.
+    The single-letter patterns "", "G", "g" and "d" give "YYYY/MM/DD", "D" the
+    default Long format and "s" "YYYY-MM-DD". Any other pattern is read left
+    to right: runs of y, M and d are the year, month and day; '...' and \x are
+    literal; everything else is copied.
 
 func (d Date) Gregorian() (year int, month time.Month, day int)
     Gregorian returns the AD date of d, or (0, 0, 0) for the zero Date. It does
@@ -260,14 +258,14 @@ func (d Date) Long(opts LongOptions, lang Lang) string
     or "" for the zero Date.
 
 func (d Date) MarshalJSON() ([]byte, error)
-    MarshalJSON returns d as the JSON string "YYYY-MM-DD" (PARITY D-11).
-    It returns ErrOutOfRange for the zero Date, so an optional date should be a
-    *Date, whose nil value marshals as null.
+    MarshalJSON returns d as the JSON string "YYYY-MM-DD". It returns
+    ErrOutOfRange for the zero Date, so an optional date should be a *Date,
+    whose nil value marshals as null.
 
 func (d Date) MarshalText() ([]byte, error)
-    MarshalText returns d as "YYYY-MM-DD" (PARITY D-11), so encoding/json
-    and other encoders write a Date as a string and accept it as a map key.
-    It returns ErrOutOfRange for the zero Date.
+    MarshalText returns d as "YYYY-MM-DD", so encoding/json and other
+    encoders write a Date as a string and accept it as a map key. It returns
+    ErrOutOfRange for the zero Date.
 
 func (d Date) Month() Month
     Month returns the BS month, or 0 for the zero Date. It does not allocate.
@@ -305,8 +303,8 @@ func (d Date) Time(loc *time.Location) time.Time
 
 func (d *Date) UnmarshalJSON(data []byte) error
     UnmarshalJSON sets *d from a JSON string in the strict form Parse accepts.
-    It rejects null with ErrOutOfRange (PARITY D-01) and any non-string value
-    with a *ParseError. On error *d is unchanged.
+    It rejects null with ErrOutOfRange and any non-string value with a
+    *ParseError. On error *d is unchanged.
 
 func (d *Date) UnmarshalText(text []byte) error
     UnmarshalText sets *d from text in the strict form Parse accepts. On error
@@ -330,13 +328,12 @@ func (d Date) YearDay() int
     Date. It does not allocate.
 
 func (d Date) YearLength() int
-    YearLength returns the number of days in d's BS year, 364..367, or 0 for
-    the zero Date. It is the sum of the twelve month lengths (PARITY D-12);
-    it is not Gregorian leap-ness. It does not allocate.
+    YearLength returns the number of days in d's BS year, 364..367, or 0 for the
+    zero Date. It is the sum of the twelve month lengths; it is not Gregorian
+    leap-ness. It does not allocate.
 
 type DateOrder uint8
-    DateOrder is the order of the three numbers in Short
-    (shared/spec/FORMATTING.md §3).
+    DateOrder is the order of the three numbers in Short.
 
 const (
 	YMD DateOrder = iota
@@ -358,9 +355,8 @@ type Diff struct {
     Months and Days are magnitudes; Negative and TotalDays carry the sign.
 
 type FiscalYear int
-    FiscalYear is a Nepal fiscal year, Shrawan 1 to the end of Ashad, named
-    by its starting BS year: FY 2082/83 is FiscalYear(2082) (ALGORITHM §8b,
-    PARITY D-08).
+    FiscalYear is a Nepal fiscal year, Shrawan 1 to the end of Ashad, named by
+    its starting BS year: FY 2082/83 is FiscalYear(2082).
 
 func FiscalYearOf(d Date) FiscalYear
     FiscalYearOf returns the fiscal year that contains d, or 0 for the zero
@@ -439,8 +435,8 @@ func (m Month) Name(lang Lang) string
 func (m Month) ShortName(lang Lang) string
     ShortName returns the three-letter English abbreviation, or the full Nepali
     name for Nepali, which has no customary abbreviation. Ashad is "Asa" and
-    Ashoj is "Aso" (PARITY D-04). It returns "" if m is not 1..12 or lang is
-    unknown. It does not allocate.
+    Ashoj is "Aso". It returns "" if m is not 1..12 or lang is unknown. It does
+    not allocate.
 
 func (m Month) String() string
     String returns the English name of the month, or "" if m is not 1..12.
@@ -472,8 +468,7 @@ func (e *ParseError) Error() string
     Error returns a message naming the input and the kind.
 
 type ParseErrorKind uint8
-    ParseErrorKind says why the syntax step of Parse or ParseLenient failed
-    (shared/spec/PARSING.md §4).
+    ParseErrorKind says why the syntax step of Parse or ParseLenient failed.
 
 const (
 	InvalidCharacter ParseErrorKind = iota + 1 // a character no rule accepts
@@ -563,8 +558,8 @@ func (r Range) DatesWithInterval(interval int) (iter.Seq[Date], error)
 
 func (r Range) Days() iter.Seq[Date]
     Days returns an iterator over the days of r in order. It yields every date
-    through Max when the range ends there (PARITY D-16). It does not allocate
-    when ranged over directly (ADR-0002 §6).
+    through Max when the range ends there. It does not allocate when ranged over
+    directly.
 
 func (r Range) End() Date
     End returns the last day of r, or the zero Date for the zero Range. It does
@@ -580,14 +575,14 @@ func (r Range) Format(o DateOrder, sep Separator, lang Lang) string
     unknown order or separator.
 
 func (r Range) Intersect(other Range) (Range, bool)
-    Intersect returns the dates in both r and other. It returns false when they
-    do not overlap, so a caller has no empty range to inspect (PARITY D-01,
-    D-16). It does not allocate.
+    Intersect returns the dates in both r and other. It returns false when
+    they do not overlap, so a caller has no empty range to inspect. It does not
+    allocate.
 
 func (r Range) IsAdjacentTo(other Range) bool
     IsAdjacentTo reports whether one range starts the day after the other ends.
     It returns false at Min and Max, so a valid range never fails because it
-    touches the data end (PARITY D-16). It does not allocate.
+    touches the data end. It does not allocate.
 
 func (r Range) Len() int
     Len returns the number of days in r, counting both ends, or 0 for the zero
@@ -600,13 +595,12 @@ func (r Range) Overlaps(other Range) bool
 func (r Range) SplitByFiscalQuarter() []Range
     SplitByFiscalQuarter returns one range per fiscal quarter that r touches,
     in date order. The first and last pieces are clipped to r, and a range that
-    reaches Max still returns its last piece (PARITY D-16). The result allocates
-    one slice.
+    reaches Max still returns its last piece. The result allocates one slice.
 
 func (r Range) SplitByMonth() []Range
     SplitByMonth returns one range per BS month that r touches, in date order.
     The first and last pieces are clipped to r, and a range that reaches Max
-    still returns its last piece (PARITY D-16). The result allocates one slice.
+    still returns its last piece. The result allocates one slice.
 
 func (r Range) Start() Date
     Start returns the first day of r, or the zero Date for the zero Range.
@@ -626,8 +620,8 @@ func (r Range) WeekendDays(includeSunday bool) iter.Seq[Date]
 
 func (r Range) WorkingDays(excludeSunday bool) iter.Seq[Date]
     WorkingDays returns every day of r except Saturday, and except Sunday when
-    excludeSunday is true. A range that reaches Max yields its last date (PARITY
-    D-16). It does not allocate while ranged over.
+    excludeSunday is true. A range that reaches Max yields its last date.
+    It does not allocate while ranged over.
 
 type Separator uint8
     Separator is the character between the numbers in Short.

@@ -1,6 +1,6 @@
 package nepdate
 
-// Format returns d formatted by pattern (shared/spec/FORMATTING.md §5) in lang, or "" for the
+// Format returns d formatted by pattern in lang, or "" for the
 // zero Date. The single-letter patterns "", "G", "g" and "d" give "YYYY/MM/DD", "D" the default
 // Long format and "s" "YYYY-MM-DD". Any other pattern is read left to right: runs of y, M and d
 // are the year, month and day; '...' and \x are literal; everything else is copied.

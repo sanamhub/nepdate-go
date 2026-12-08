@@ -1,6 +1,6 @@
 package nepdate
 
-// MarshalText returns d as "YYYY-MM-DD" (PARITY D-11), so encoding/json and other encoders
+// MarshalText returns d as "YYYY-MM-DD", so encoding/json and other encoders
 // write a Date as a string and accept it as a map key. It returns ErrOutOfRange for the zero
 // Date.
 func (d Date) MarshalText() ([]byte, error) {
@@ -30,7 +30,7 @@ func (d *Date) UnmarshalText(text []byte) error {
 	return nil
 }
 
-// MarshalJSON returns d as the JSON string "YYYY-MM-DD" (PARITY D-11). It returns ErrOutOfRange
+// MarshalJSON returns d as the JSON string "YYYY-MM-DD". It returns ErrOutOfRange
 // for the zero Date, so an optional date should be a *Date, whose nil value marshals as null.
 func (d Date) MarshalJSON() ([]byte, error) {
 	if d.IsZero() {
@@ -44,7 +44,7 @@ func (d Date) MarshalJSON() ([]byte, error) {
 }
 
 // UnmarshalJSON sets *d from a JSON string in the strict form Parse accepts. It rejects null with
-// ErrOutOfRange (PARITY D-01) and any non-string value with a *ParseError. On error *d is
+// ErrOutOfRange and any non-string value with a *ParseError. On error *d is
 // unchanged.
 func (d *Date) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {

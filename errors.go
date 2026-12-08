@@ -15,8 +15,7 @@ var (
 	ErrInvalidGregorian = errors.New("nepdate: invalid Gregorian date")
 )
 
-// ParseErrorKind says why the syntax step of Parse or ParseLenient failed
-// (shared/spec/PARSING.md §4).
+// ParseErrorKind says why the syntax step of Parse or ParseLenient failed.
 type ParseErrorKind uint8
 
 // The parse error kinds.

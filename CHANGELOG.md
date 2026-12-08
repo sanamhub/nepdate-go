@@ -12,7 +12,7 @@ No changes since 1.0.0-rc.1.
 
 ### Changed
 
-- The API is stable from 1.0 (hub ADR-0009). No code change in this module; released with the family on the 1.0 line.
+- The API is stable from 1.0. No code change in this module; released with the family on the 1.0 line.
 
 ## [0.2.0-rc.1] - 2026-11-03
 
@@ -85,4 +85,4 @@ First public pre-release. The API may still change before 0.1.0.
 - `FromTime`, `Date.Time` and `Today`.
 - Runnable examples for every exported function and type, including arithmetic, fiscal years,
   ranges, JSON marshalling and the patro queries.
-- Go 1.24 or later. CI tests the minimum supported version, Go 1.24.13 (ADR-0008).
+- Go 1.24 or later. CI tests the minimum supported version, Go 1.24.13.

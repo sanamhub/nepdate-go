@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/sanamhub/nepdate-go/actions/workflows/ci.yml"><img src="https://github.com/sanamhub/nepdate-go/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://pkg.go.dev/github.com/sanamhub/nepdate-go"><img src="https://pkg.go.dev/badge/github.com/sanamhub/nepdate-go.svg" alt="Go Reference"></a>
-  <a href="https://github.com/sanamhub/nepdate-go/releases"><img src="https://img.shields.io/github/v/release/sanamhub/nepdate-go?include_prereleases&sort=semver&logo=go" alt="Release"></a>
+  <a href="https://github.com/sanamhub/nepdate-go/releases"><img src="https://img.shields.io/github/v/release/sanamhub/nepdate-go?sort=semver&logo=go" alt="Release"></a>
   <a href="https://github.com/sanamhub/nepdate-go/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
 
@@ -15,7 +15,7 @@ Bikram Sambat (Nepali) calendar for Go. Part of the NepDate family: shared data 
 behaviour spec live in the hub [sanamhub/nepdate](https://github.com/sanamhub/nepdate); the C#
 original is [NepDate](https://github.com/RajuPrasai/NepDate).
 
-The API is listed in [docs/API.md](https://github.com/sanamhub/nepdate-go/blob/main/docs/API.md) and is stable from 1.0 ([ADR-0009](https://github.com/sanamhub/nepdate/blob/main/docs/adr/0009-what-1.0-promises.md)). Tithi, public holidays and events are informational, not an official calendar.
+The API is listed in [docs/API.md](https://github.com/sanamhub/nepdate-go/blob/main/docs/API.md) and is stable from 1.0. Tithi, public holidays and events are informational, not an official calendar.
 
 Go 1.24 or later. CI runs the tests on Go 1.24.13 and the full gates on Go 1.26 and 1.27.
 
@@ -26,8 +26,8 @@ Go 1.24 or later. CI runs the tests on Go 1.24.13 and the full gates on Go 1.26 
 - Zero dependencies. Zero allocations on conversion, arithmetic, comparison, successful parsing,
   `Append*` formatting and patro lookups (measured with `-benchmem`).
 - BS 1901-01-01 to 2199-12-30 (AD 1844-04-11 to 2143-04-15). Patro data covers BS 2077-01-01 to
-  2084-08-20. Same results as C# NepDate and the other ports, except the deviations in
-  [shared/spec/PARITY.md](https://github.com/sanamhub/nepdate-go/blob/main/shared/spec/PARITY.md).
+  2084-08-20. Same results as C# NepDate and the other ports, except the differences listed in
+  the hub's [PARITY.md](https://github.com/sanamhub/nepdate/blob/main/spec/PARITY.md).
 
 ## Install
 
@@ -182,7 +182,7 @@ fmt.Println(d.IsZero(), errors.Is(err, nepdate.ErrOutOfRange))
 
 The same calendar, with the same answers, for [C#](https://github.com/RajuPrasai/NepDate), [TypeScript](https://github.com/sanamhub/nepdate-typescript), [Python](https://github.com/sanamhub/nepdate-python), [PHP](https://github.com/sanamhub/nepdate-php), [Java](https://github.com/sanamhub/nepdate-java), [Dart](https://github.com/sanamhub/nepdate-dart), [Kotlin](https://github.com/sanamhub/nepdate-kotlin), [Swift](https://github.com/sanamhub/nepdate-swift), [C++](https://github.com/sanamhub/nepdate-cpp), [C](https://github.com/sanamhub/nepdate-c), [Rust](https://github.com/sanamhub/nepdate-rust), [Ruby](https://github.com/sanamhub/nepdate-ruby), [Zig](https://github.com/sanamhub/nepdate-zig). Every library is listed at [nepdate.com](https://nepdate.com/).
 
-For people rather than code: [MitiBar](https://nepdate.com/mitibar/) puts today's date on the Windows, macOS and Linux desktop, [patro.nepdate.com](https://patro.nepdate.com/) is the calendar on the web, and NepDate for Android and iOS is coming soon.
+For people rather than code: [MitiBar](https://nepdate.com/mitibar/) puts today's date on the Windows, macOS and Linux desktop, [patro.nepdate.com](https://patro.nepdate.com/) is the calendar on the web, and the [nepdate command-line tool](https://nepdate.com/cli/) and NepDate for Android and iOS are coming soon.
 <!-- family:end -->
 
 ## License

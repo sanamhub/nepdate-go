@@ -1,10 +1,10 @@
 package nepdate
 
-// ParseLenient reads a date written by a person (shared/spec/PARSING.md §2), such as
+// ParseLenient reads a date written by a person, such as
 // "15 Shrawan 2080", "Shrawan 15, 2080", "१५ श्रावण २०८०" or "15.04.2080". It tries Parse first.
 // Otherwise it splits the text into numbers and words, drops era markers (BS, वि.सं.) and the
-// words गते and मिति, and accepts a closed list of month names (PARSING §3) or three numbers
-// with the 4-digit year first or last. It never guesses (PARITY D-06): a 2-digit year is
+// words गते and मिति, and accepts a closed list of month names or three numbers
+// with the 4-digit year first or last. It never guesses: a 2-digit year is
 // Ambiguous. It returns a *ParseError when no rule matches, and New's error when the date is
 // invalid. It does not allocate on success; a failed call allocates one *ParseError.
 func ParseLenient(s string) (Date, error) {

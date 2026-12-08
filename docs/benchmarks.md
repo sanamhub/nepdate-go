@@ -1,7 +1,7 @@
 # Benchmarks (Go)
 
 Time and allocation of the Go port on operations B1 to B8 of
-[`shared/spec/BENCHMARK.md`](../shared/spec/BENCHMARK.md), against the one competitor that passes
+the hub's [benchmark protocol](../shared/spec/BENCHMARK.md), against the one competitor that passes
 [`docs/competitors.md`](competitors.md), `github.com/opensource-nepal/go-nepali` v0.4.1.
 
 ## Machine
